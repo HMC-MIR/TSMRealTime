@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: tsm-realtime
-Version: 0.1.3
+Version: 0.1.4
 Summary: Real-time audio time-scale modification with look-up approximation and full computation methods
 Author: Sayema Lubis, Clark Peng, Jared Carreno
 License: MIT
@@ -23,10 +23,11 @@ Requires-Python: >=3.8
 Description-Content-Type: text/markdown
 Requires-Dist: numpy>=1.20.0
 Requires-Dist: scipy>=1.7.0
-Requires-Dist: pyaudio>=0.2.11
 Requires-Dist: librosa>=0.9.0
 Requires-Dist: pydub>=0.25.0
 Requires-Dist: pynput>=1.8.1
+Provides-Extra: audio
+Requires-Dist: pyaudio>=0.2.11; extra == "audio"
 Dynamic: author
 Dynamic: classifier
 Dynamic: description
@@ -34,6 +35,7 @@ Dynamic: description-content-type
 Dynamic: keywords
 Dynamic: license
 Dynamic: project-url
+Dynamic: provides-extra
 Dynamic: requires-dist
 Dynamic: requires-python
 Dynamic: summary
@@ -60,21 +62,65 @@ A Python library for **real-time audio time-scale modification** using advanced 
 
 ## Installation
 
-### From PyPI (Recommended)
+⚠️ **Important**: This package requires local machine installation and cannot be used in headless environments (e.g., Google Colab, Jupyter notebooks without display) due to keyboard control dependencies.
+
+<!-- ### From PyPI (Recommended)
 
 ```bash
 pip install tsm-realtime
+``` -->
+For full **audio playback functionality**, you must install PyAudio and PortAudio libraries separately:
+
+```bash
+# Install audio dependencies
+pip install tsm-realtime[audio]
 ```
+
+**System-specific PortAudio installation:**
+
+- **macOS**: `brew install portaudio`
+- **Ubuntu/Debian**: `sudo apt-get install portaudio19-dev`
+- **Windows**: Usually included with PyAudio wheels
 
 ### From Source
 
 ```bash
 git clone https://github.com/HMC-MIR/TSMRealTime.git
 cd TSMRealTime
-pip install -e .
+# See system-specific PortAudio installations
+pip install -e .[audio]  # Editable install with audio support
 ```
 
+
 ## Quick Start
+
+### Prerequisites
+
+1. **Install the package**:
+```bash
+pip install tsm-realtime
+```
+
+2. **Install audio support** (for playback functionality):
+
+macOS:
+```bash
+brew install portaudio
+pip install tsm-realtime[audio]
+```
+
+Ubuntu/Debian:
+```bash
+sudo apt-get install portaudio19-dev
+pip install tsmrealtime[audio]
+```
+
+Windows:
+```bash
+pip install tsmrealtime[audio]  # Usually works directly
+```
+
+3. **Install system audio libraries** (see Requirements section above)
 
 ### Basic Usage
 
@@ -103,8 +149,8 @@ When running the audio processing, use these keyboard controls:
 tsm.play_hps_lookup("audio.wav", beta=0.25)
 
 # The beta parameter controls the overlap factor for lookup analysis
-# Lower values (0.1-0.3) provide better performance
-# Higher values (0.4-0.8) provide better quality
+# Lower values (0.1-0.3) provide better quality
+# Higher values (0.4-0.8) provide faster performance
 ```
 
 ## API Reference
@@ -128,21 +174,30 @@ tsm.play_hps_lookup("audio.wav", beta=0.25)
 
 ## Requirements
 
-### System Dependencies
+### System Requirements
 
 - **Python**: 3.8 or higher
-- **PortAudio**: Required for audio I/O
-  - macOS: `brew install portaudio`
-  - Ubuntu/Debian: `sudo apt-get install portaudio19-dev`
-  - Windows: Usually included with PyAudio wheels
+- **Local machine**: Cannot run in headless environments (Colab, remote servers without display)
+- **Audio system**: Requires PortAudio for audio I/O (system-specific installation)
 
 ### Python Dependencies
 
+**Core dependencies** (included automatically):
 - `numpy>=1.20.0`
 - `scipy>=1.7.0`
-- `pyaudio>=0.2.11`
 - `librosa>=0.9.0`
 - `pydub>=0.25.0`
+- `pynput>=1.8.1` (for keyboard controls)
+
+**Audio dependencies** (install separately):
+- `pyaudio>=0.2.11` (requires PortAudio system library)
+
+### Why Separate Audio Installation?
+
+PyAudio and PortAudio cannot be bundled with the package due to:
+- **System-specific compilation**: PortAudio must be compiled for each operating system
+- **Hardware dependencies**: Audio drivers vary by machine
+- **Platform-specific libraries**: Different audio backends (ALSA, CoreAudio, DirectSound)
 
 ## Algorithm Details
 
@@ -212,24 +267,33 @@ S_phase, S_mag, w_if, Ha_lookup = tsm.generate_lookup(0.25, xh)
 
 ### Common Issues
 
+**Import fails in headless environments (Colab, remote servers):**
+```
+ImportError: this platform is not supported: failed to acquire X connection
+```
+**Solution**: This package requires a local machine with display capabilities. Cannot run in:
+- Google Colab
+- Remote servers without X11
+- Docker containers without display forwarding
+
 **PyAudio installation fails:**
 ```bash
 # macOS
 brew install portaudio
-pip install pyaudio
+pip install tsm-realtime[audio]
 
 # Ubuntu/Debian
 sudo apt-get install portaudio19-dev
-pip install pyaudio
+pip install tsm-realtime[audio]
 
 # Windows
-pip install pipwin
-pipwin install pyaudio
+pip install tsm-realtime[audio]
 ```
 
 **Audio playback issues:**
 - Ensure audio drivers are properly installed
 - Check that the audio file format is supported
+- Verify PortAudio is correctly installed
 - Try different audio backends if available
 
 **Performance issues:**
@@ -268,6 +332,7 @@ This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md
 - **Sayema Lubis** - *Development and Initial work*
 - **Clark Peng** - *Development*
 - **Jared Carreno** - *Initial work*
+- **TJ Tsai** - *Project Advisor*
 
 ## Acknowledgments
 

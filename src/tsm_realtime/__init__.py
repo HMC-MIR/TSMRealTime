@@ -12,10 +12,13 @@ from typing import Optional
 import numpy as np
 import scipy
 import librosa as lb
-import pyaudio
 from pynput import keyboard
-import threading
 
+try:
+    import pyaudio
+except ImportError:
+    print("pyaudio is not installed. Please install it using 'pip install pyaudio'.")
+    exit(1)
 
 # ===== Global alpha =====
 alpha = 1.0
