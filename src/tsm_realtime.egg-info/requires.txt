@@ -3,6 +3,4 @@ scipy>=1.7.0
 librosa>=0.9.0
 pydub>=0.25.0
 pynput>=1.8.1
-
-[audio]
 pyaudio>=0.2.11

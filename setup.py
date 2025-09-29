@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="tsm-realtime",
-    version="0.1.4",
+    version="0.1.5",
     description="Real-time audio time-scale modification with look-up approximation and full computation methods",
     long_description=open("README.md").read(),
     long_description_content_type="text/markdown",
@@ -31,11 +31,9 @@ setup(
         "scipy>=1.7.0",
         "librosa>=0.9.0",
         "pydub>=0.25.0",
-        "pynput>=1.8.1"
+        "pynput>=1.8.1",
+        "pyaudio>=0.2.11"
     ],
-    extras_require={
-        "audio": ["pyaudio>=0.2.11"],
-    },
     project_urls={
         "Homepage": "https://github.com/HMC-MIR/TSMRealTime",
         "Repository": "https://github.com/HMC-MIR/TSMRealTime",

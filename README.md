@@ -20,19 +20,14 @@ A Python library for **real-time audio time-scale modification** using advanced 
 
 ## Installation
 
-⚠️ **Important**: This package requires local machine installation and cannot be used in headless environments (e.g., Google Colab, Jupyter notebooks without display) due to keyboard control dependencies.
+⚠️ **Important**: This package requires local machine installation and cannot be used in headless environments (e.g., Google Colab, Jupyter notebooks without display) due to keyboard control dependencies. Futhermore, if your computer prompts keyboard control, please allow it to in order to do the command-line module!
 
 <!-- ### From PyPI (Recommended)
 
 ```bash
 pip install tsm-realtime
 ``` -->
-For full **audio playback functionality**, you must install PyAudio and PortAudio libraries separately:
-
-```bash
-# Install audio dependencies
-pip install tsm-realtime[audio]
-```
+For full **audio playback functionality**, you must install the PortAudio library separately:
 
 **System-specific PortAudio installation:**
 
@@ -40,45 +35,25 @@ pip install tsm-realtime[audio]
 - **Ubuntu/Debian**: `sudo apt-get install portaudio19-dev`
 - **Windows**: Usually included with PyAudio wheels
 
+then,
+```bash
+# Install audio dependencies
+pip install tsm-realtime
+```
+
 ### From Source
 
 ```bash
 git clone https://github.com/HMC-MIR/TSMRealTime.git
 cd TSMRealTime
 # See system-specific PortAudio installations
-pip install -e .[audio]  # Editable install with audio support
+pip install -e  
 ```
 
 
 ## Quick Start
 
-### Prerequisites
-
-1. **Install the package**:
-```bash
-pip install tsm-realtime
-```
-
-2. **Install audio support** (for playback functionality):
-
-macOS:
-```bash
-brew install portaudio
-pip install tsm-realtime[audio]
-```
-
-Ubuntu/Debian:
-```bash
-sudo apt-get install portaudio19-dev
-pip install tsmrealtime[audio]
-```
-
-Windows:
-```bash
-pip install tsmrealtime[audio]  # Usually works directly
-```
-
-3. **Install system audio libraries** (see Requirements section above)
+2. **Install system audio libraries** (see Installation section above)
 
 ### Basic Usage
 
@@ -146,13 +121,11 @@ tsm.play_hps_lookup("audio.wav", beta=0.25)
 - `librosa>=0.9.0`
 - `pydub>=0.25.0`
 - `pynput>=1.8.1` (for keyboard controls)
-
-**Audio dependencies** (install separately):
 - `pyaudio>=0.2.11` (requires PortAudio system library)
 
 ### Why Separate Audio Installation?
 
-PyAudio and PortAudio cannot be bundled with the package due to:
+PortAudio cannot be bundled with the package due to:
 - **System-specific compilation**: PortAudio must be compiled for each operating system
 - **Hardware dependencies**: Audio drivers vary by machine
 - **Platform-specific libraries**: Different audio backends (ALSA, CoreAudio, DirectSound)
@@ -176,7 +149,7 @@ PyAudio and PortAudio cannot be bundled with the package due to:
 
 ## Performance Notes
 
-- **Lookup method**: Faster processing, slightly lower quality
+- **Lookup method**: Faster processing, affects the audio quality
 - **Full method**: Higher quality, more computational overhead
 - **Real-time performance**: Optimized for interactive use
 - **Memory usage**: Moderate, depends on audio length and beta parameter
@@ -192,7 +165,6 @@ import tsm_realtime
 tsm = tsm_realtime.TSMRealTime()
 
 # Play with real-time tempo control
-print("Playing audio. Use ↑/↓ arrows to adjust tempo, Ctrl+C to stop")
 tsm.play_hps_full("sample.wav")
 ```
 
