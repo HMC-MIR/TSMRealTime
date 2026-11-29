@@ -260,7 +260,7 @@ This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md
 ## Authors
 
 - **Sayema Lubis** - *Development and Initial work*
-- **Clark Peng** - *Development*
+- **[Clark Peng](https://clarkipeng.github.io)** - *Development*
 - **Jared Carreno** - *Initial work*
 - **TJ Tsai** - *Project Advisor*
 
